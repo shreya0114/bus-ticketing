@@ -20,7 +20,7 @@ You need a local server environment like **XAMPP**, **WAMP**, or **MAMP** that s
     git clone https://github.com/your-username/your-repo-name.git
     ```
 2.  **Move to HTDOCS**:
-    Move the project folder `bus_system` to your server's root directory (e.g., `C:\xampp\htdocs\bus_system`).
+    Move the project folder `Bus Tcketing System` to your server's root directory (e.g., `C:\xampp\htdocs\Bus Ticketing System`).
 
 ### 3. Database Setup
 1.  Open **phpMyAdmin** (`http://localhost/phpmyadmin`).
