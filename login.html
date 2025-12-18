@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Online Bus Ticketing</title>
+    <link rel="stylesheet" href="register.css"> 
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2 class="title">
+            Welcome Back
+        </h2>
+        <p class="subtitle">Login to continue booking</p>
+
+        <form class="form" action="login.php" method="POST">
+
+            <label>Email Address</label>
+            <input class="input" type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input class="input" type="password" name="password" placeholder="Enter your password" required>
+
+            <button class="create-btn" type="submit">Login</button>
+
+        </form>
+
+        <p class="signin-text">
+            Don't have an account?
+            <a href="register.html" class="signin-link">Register here</a>
+        </p>
+
+        <div class="warning-box">
+            Login to book bus tickets and manage your bookings.
+        </div>
+
+        <hr class="divider">
+
+    </div>
+
+</div>
+
+</body>
+</html>

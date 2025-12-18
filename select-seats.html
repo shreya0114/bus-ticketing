@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Select Seats</title>
+<link rel="stylesheet" href="seats.css">
+</head>
+<body>
+
+<div class="header">
+    <h2>Select Your Seats</h2>
+    <span id="busName"></span>
+</div>
+
+<div class="seats-container">
+
+    <div class="legend">
+        <div class="legend-item">
+            <span class="legend-box" style="background:#00c853;"></span> Available
+        </div>
+        <div class="legend-item">
+            <span class="legend-box" style="background:#2979ff;"></span> Selected
+        </div>
+        <div class="legend-item">
+            <span class="legend-box" style="background:#d50000;"></span> Booked
+        </div>
+    </div>
+
+    <h3 class="driver-label">🧑 Driver</h3>
+    <div id="seats"></div>
+    <p class="max-info">Maximum 4 seats can be selected per booking</p>
+
+    <div class="selection-summary-box">
+        <div class="section">
+            <h4>🪑 Selected Seats</h4>
+            <p id="selectedSeatsText">No seats selected</p>
+        </div>
+
+        <div class="section">
+            <h4>📍 Boarding Point</h4>
+            <select id="boardingPoint"></select>
+        </div>
+
+        <div class="section">
+            <h4>💰 Fare Breakdown</h4>
+            <p>Seats (<span id="seatCount">0</span> × ₹<span id="farePerSeat">0</span>)</p>
+            <p class="fare-total">Total Amount: ₹ <b id="fareTotal">0</b></p>
+        </div>
+    </div>
+
+    <!-- PASSENGER DETAILS -->
+    <div class="passenger-details">
+        <h3>👤 Passenger Details</h3>
+
+        <div class="form-row single">
+            <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="fullName">
+            </div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" id="age">
+            </div>
+            <div class="form-group">
+                <label>Gender</label>
+                <select id="gender">
+                    <option value="">Select</option>
+                    <option>Male</option>
+                    <option>Female</option>
+                    <option>Other</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-row single">
+            <div class="form-group">
+                <label>Contact Number</label>
+                <input type="tel" id="contact">
+            </div>
+        </div>
+
+        <div class="form-row single">
+            <div class="form-group">
+                <label>Email (Optional)</label>
+                <input type="email" id="email">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div>
+        <b id="count">0</b> seat(s) selected | Total: ₹ <b id="total">0</b>
+    </div>
+    <button class="pay-btn" onclick="proceed()">Continue to Payment</button>
+</div>
+
+<script>
+const pricePerSeat = Number(localStorage.getItem("price")) || 500;
+const busName = localStorage.getItem("bus") || "Selected Bus";
+document.getElementById("busName").textContent = busName;
+
+function normalize(text) {
+    return (text || "").trim().toLowerCase().replace(/\s+/g, "");
+}
+
+const from = normalize(localStorage.getItem("from"));
+const to = normalize(localStorage.getItem("to"));
+
+const boardingPointsByCity = {
+
+    kathmandu: [
+        "Gongabu Bus Park",
+        "Kalanki",
+        "Balkhu",
+        "Koteshwor",
+        "Jadibuti",
+        "Thankot"
+    ],
+
+    pokhara: [
+        "Pokhara Tourist Bus Park",
+        "Prithvi Chowk",
+        "Bagar",
+        "Birauta",
+        "Zero KM"
+    ],
+
+    chitwan: [
+        "Narayanghat Bus Park",
+        "Pulchowk",
+        "Sauraha Bus Stop",
+        "Chaubiskoti"
+    ],
+
+    biratnagar: [
+        "Biratnagar Bus Park",
+        "Main Road",
+        "Traffic Chowk",
+        "Rani Checkpost"
+    ],
+
+    dharan: [
+        "Dharan Bus Park",
+        "Putali Line",
+        "Bargachhi Chowk",
+        "Ghopa Camp"
+    ],
+
+    hetauda: [
+        "Hetauda Bus Park",
+        "Makwanpur Campus Chowk",
+        "Buddha Chowk",
+        "Rapti Road",
+        "Sanopokhara",
+        "Hetauda Industrial Area"
+    ],
+
+    janakpur: [
+        "Janakpur Bus Park",
+        "Ramanand Chowk",
+        "Bateshwor"
+    ],
+
+    butwal: [
+        "Traffic Chowk",
+        "Bus Park",
+        "Golpark"
+    ]
+};
+
+function loadBoardingPoints() {
+    const select = document.getElementById("boardingPoint");
+    select.innerHTML = "";
+
+    if (!boardingPointsByCity[from]) {
+        select.innerHTML = "<option>No Boarding Points Available</option>";
+        return;
+    }
+
+    const def = document.createElement("option");
+    def.value = "";
+    def.textContent = "Select Boarding Point";
+    select.appendChild(def);
+
+    boardingPointsByCity[from].forEach(point => {
+        const opt = document.createElement("option");
+        opt.value = point;
+        opt.textContent = point;
+        select.appendChild(opt);
+    });
+}
+
+loadBoardingPoints();
+
+const booked = ["1D","3D","1C","6B","9A","9D"];
+const rows = 10;
+const selectedSeats = new Set();
+const seatContainer = document.getElementById("seats");
+
+function renderSeats() {
+    seatContainer.innerHTML = "";
+
+    for (let r = 1; r <= rows; r++) {
+        const row = document.createElement("div");
+        row.className = "seat-row";
+
+        const num = document.createElement("div");
+        num.className = "row-number";
+        num.textContent = r;
+        row.appendChild(num);
+
+        ["A","B","DRIVER","C","D"].forEach(col => {
+            if (col === "DRIVER") {
+                const gap = document.createElement("div");
+                gap.className = "driver-gap";
+                row.appendChild(gap);
+                return;
+            }
+
+            const seatId = r + col;
+            const seat = document.createElement("div");
+            seat.className = "seat";
+            seat.textContent = seatId;
+
+            if (booked.includes(seatId)) seat.classList.add("booked-seat");
+            else if (selectedSeats.has(seatId)) seat.classList.add("selected-seat");
+            else seat.classList.add("available-seat");
+
+            seat.onclick = () => {
+                if (booked.includes(seatId)) return;
+                if (!selectedSeats.has(seatId) && selectedSeats.size >= 4) {
+                    alert("Maximum 4 seats allowed");
+                    return;
+                }
+                selectedSeats.has(seatId)
+                    ? selectedSeats.delete(seatId)
+                    : selectedSeats.add(seatId);
+
+                updateSummary();
+                renderSeats();
+            };
+
+            row.appendChild(seat);
+        });
+
+        seatContainer.appendChild(row);
+    }
+}
+
+renderSeats();
+
+function updateSummary() {
+    document.getElementById("selectedSeatsText").textContent =
+        selectedSeats.size ? [...selectedSeats].join(", ") : "No seats selected";
+
+    document.getElementById("seatCount").textContent = selectedSeats.size;
+    document.getElementById("farePerSeat").textContent = pricePerSeat;
+    document.getElementById("fareTotal").textContent = selectedSeats.size * pricePerSeat;
+    document.getElementById("count").textContent = selectedSeats.size;
+    document.getElementById("total").textContent = selectedSeats.size * pricePerSeat;
+}
+
+function proceed() {
+    const bp = document.getElementById("boardingPoint").value;
+    const name = document.getElementById("fullName").value;
+    const age = document.getElementById("age").value;
+    const gender = document.getElementById("gender").value;
+    const contact = document.getElementById("contact").value;
+
+    if (!selectedSeats.size) return alert("Select at least one seat");
+    if (!bp) return alert("Select boarding point");
+    if (!name || !age || !gender || !contact)
+        return alert("Fill all passenger details");
+
+    alert(
+        `Passenger: ${name}\n` +
+        `Seats: ${[...selectedSeats].join(", ")}\n` +
+        `Boarding: ${bp}\n` +
+        `Total: ₹${selectedSeats.size * pricePerSeat}`
+    );
+}
+</script>
+
+</body>
+</html>

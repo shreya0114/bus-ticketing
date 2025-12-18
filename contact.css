@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f7f7f7;
+    font-size: 16px; 
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    background: #0f67af;
+    color: #fff;
+}
+
+nav .logo {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+    font-size: 15px; 
+}
+
+nav a.active {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.contact-header {
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.contact-header h1 {
+    font-size: 29px; 
+    margin-bottom: 5px;
+}
+
+.contact-header p {
+    font-size: 18px; 
+    color: #020518;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.contact-card {
+    background: #fff;
+    padding: 25px;
+    width: 320px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.contact-card h2 {
+    font-size: 21px; 
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin-bottom: 15px;
+}
+
+.contact-item strong {
+    display: block;
+    font-size: 15px; 
+    color: #060247;
+}
+
+.contact-item span {
+    font-size: 14px; 
+    color: #2708ae;
+}
+
+/* Social Section */
+.social-section h2 {
+    font-size: 19px; 
+    margin-top: 15px;
+}
+
+.social-links a {
+    display: block;
+    margin-top: 10px;
+    font-size: 15px; 
+    color: #02051d;
+    text-decoration: none;
+}
+
+.social-links a i {
+    margin-right: 8px;
+}
+
+/* Form Card */
+.form-card {
+    background: #fff;
+    padding: 25px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(4, 11, 111, 0.1);
+}
+
+.form-card h2 {
+    font-size: 21px; 
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 15px; 
+    color: #1b1a1f;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px; 
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: #1b1e56;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px; 
+}
+
+.btn:hover {
+    background: #130265;
+}
+
+
+@media (max-width: 768px) {
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+}

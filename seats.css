@@ -1,0 +1,262 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f7f7;
+    overflow-x: hidden;
+}
+
+.header {
+    padding: 10px 16px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h2 {
+    font-size: 18px;
+}
+
+.seats-container {
+    width: 100%;
+    max-width: 420px;
+    margin: 15px auto;
+    background: white;
+    padding: 16px;
+    border-radius: 10px;
+    box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.legend {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+}
+
+.driver-label {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.seat-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.row-number {
+    width: 24px;
+    font-weight: bold;
+    color: #444;
+    font-size: 13px;
+}
+
+.seat {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    margin: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    font-size: 12px;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.seat:hover {
+    transform: scale(1.08);
+}
+
+.available-seat {
+    background: #00c853;
+}
+
+.selected-seat {
+    background: #2979ff;
+}
+
+.booked-seat {
+    background: #d50000;
+    cursor: not-allowed;
+}
+
+.driver-gap {
+    width: 30px;
+}
+
+.max-info {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 13px;
+    color: #444;
+}
+
+.selection-summary-box {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.selection-summary-box .section {
+    background: #f9f9f9;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.selection-summary-box h4 {
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #01170c;
+}
+
+.fare-total {
+    font-weight: bold;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.passenger-details {
+    background: #f9f9f9;
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-top: 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.passenger-details h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: #01170c;
+}
+
+.passenger-details .form-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.passenger-details .form-row.single .form-group {
+    flex: 1 1 100%;
+}
+
+.passenger-details .form-group {
+    flex: 1;
+}
+
+.passenger-details label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 4px;
+    color: #444;
+}
+
+.passenger-details input,
+.passenger-details select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.passenger-details input:focus,
+.passenger-details select:focus {
+    outline: none;
+    border-color: #2979ff;
+}
+
+.footer {
+    position: sticky;
+    bottom: 0;
+    background: white;
+    padding: 12px 16px;
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.1);
+    font-size: 14px;
+}
+
+.pay-btn {
+    padding: 12px 18px;
+    background: #2979ff;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pay-btn:hover {
+    background: #1d5ed8;
+}
+
+@media (max-width: 480px) {
+
+    .seat {
+        width: 36px;
+        height: 36px;
+        font-size: 11px;
+        margin: 3px;
+    }
+
+    .driver-gap {
+        width: 22px;
+    }
+
+    .row-number {
+        width: 20px;
+        font-size: 12px;
+    }
+
+    .footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pay-btn {
+        width: 100%;
+    }
+
+    .passenger-details .form-row {
+        flex-direction: column;
+    }
+}
+
+.invisible {
+    visibility: hidden;
+    pointer-events: none;
+}

@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f9fc;
+    margin: 0;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 25px;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.back {
+    display: flex;
+    align-items: center;
+    color: #333;
+    font-size: 18px;
+    text-decoration: none;
+}
+
+.back .material-icons {
+    margin-right: 5px;
+}
+
+.results {
+    padding: 30px;
+}
+
+.results h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.results p {
+    color: #777;
+    margin-top: 0;
+}
+
+.bus-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.bus-card h2 {
+    margin: 0 0 10px 0;
+}
+
+.tags {
+    margin-bottom: 10px;
+}
+
+.tag {
+    background: #eef3ff;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 6px;
+    display: inline-block;
+}
+
+.times {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+
+.time-col {
+    text-align: center;
+    width: 25%;
+}
+
+.time-col h3 {
+    margin: 0;
+    font-size: 26px;
+}
+
+.time-col small {
+    font-size: 14px;
+    color: #666;
+}
+
+.center-col {
+    width: 50%;
+    text-align: center;
+}
+
+.duration {
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: green;
+    font-size: 26px;
+    font-weight: bold;
+    margin-top:5px;
+}
+
+.price .per-seat {
+    color: #555;
+    font-size: 16px;
+    font-weight: normal;
+    margin-left: 4px;
+}
+
+.seats {
+    margin-top: 5px;
+    font-size: 14px;
+    color: #444;
+}
+.seat-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px;
+    border: none;
+    background: #1a73e8;
+    color: white;
+    font-size: 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.seat-btn:hover {
+    background: #135dc0;
+}

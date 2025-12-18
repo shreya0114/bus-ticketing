@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Buses</title>
+
+    <link rel="stylesheet" href="results.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <script src="busData.js" defer></script>
+
+    <script defer>
+        function getQuery(name) {
+            return new URLSearchParams(window.location.search).get(name);
+        }
+
+        function generateRandomBuses(from, to) {
+            const featuresList = ["AC", "TV", "WiFi", "Music", "Blanket"];
+            const buses = [];
+
+            for (let i = 1; i <= 4; i++) {
+                const depHour = Math.floor(Math.random() * 8) + 6;
+                const duration = Math.floor(Math.random() * 4) + 3;
+                const arrHour = depHour + duration;
+
+                buses.push({
+                    name: `${from}-${to} Express ${i}`,
+                    departure: `${depHour.toString().padStart(2, "0")}:00`,
+                    arrival: `${arrHour.toString().padStart(2, "0")}:00`,
+                    duration: `${duration} hrs`,
+                    price: Math.floor(Math.random() * 500) + 700,
+                    available: Math.floor(Math.random() * 25) + 10,
+                    total: 40,
+                    features: featuresList
+                        .sort(() => 0.5 - Math.random())
+                        .slice(0, 3)
+                });
+            }
+            return buses;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // Read from URL (fallback)
+            let fromLocation = getQuery("from");
+            let toLocation = getQuery("to");
+            const date = getQuery("date");
+
+            // Fallback to localStorage
+            if (!fromLocation || !toLocation) {
+                fromLocation = localStorage.getItem("from");
+                toLocation = localStorage.getItem("to");
+            }
+
+            document.getElementById("route").textContent =
+                `${fromLocation} → ${toLocation}`;
+            document.getElementById("journeyDate").textContent = date;
+
+            let routeKey = `${fromLocation}-${toLocation}`;
+            let buses = busData[routeKey];
+
+            if (!buses) {
+                buses = generateRandomBuses(fromLocation, toLocation);
+            }
+
+            document.getElementById("count").textContent = buses.length;
+
+            const container = document.getElementById("busList");
+
+            buses.forEach(bus => {
+                const div = document.createElement("div");
+                div.className = "bus-card";
+
+                div.innerHTML = `
+                    <h2>${bus.name}</h2>
+
+                    <div class="tags">
+                        ${bus.features.map(f => `<span class="tag">${f}</span>`).join("")}
+                    </div>
+
+                    <div class="times">
+
+                        <div class="time-col left">
+                            <h3>${bus.departure}</h3>
+                            <small>${fromLocation}</small>
+                        </div>
+
+                        <div class="center-col">
+
+                            <div class="duration">
+                                <span class="material-icons">schedule</span><br>
+                                ${bus.duration}
+                            </div>
+
+                            <div class="price">
+                                ₹ ${bus.price}
+                                <span class="per-seat">per seat</span>
+                            </div>
+
+                            <div class="seats">
+                                ${bus.available} / ${bus.total} seats available
+                            </div>
+                        </div>
+
+                        <div class="time-col right">
+                            <h3>${bus.arrival}</h3>
+                            <small>${toLocation}</small>
+                        </div>
+
+                    </div>
+
+                    <button class="seat-btn">Select Seats</button>
+                `;
+
+                div.querySelector(".seat-btn").addEventListener("click", () => {
+
+                    localStorage.setItem("bus", bus.name);
+                    localStorage.setItem("price", bus.price);
+
+                    window.location.href = "register.html";
+                });
+
+                container.appendChild(div);
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="back">
+            <span class="material-icons">arrow_back</span> Back to Search
+        </a>
+
+        <div>
+            <span id="route"></span>
+            <span id="journeyDate"></span>
+        </div>
+    </nav>
+
+    <section class="results">
+        <h1>Available Buses</h1>
+        <p><span id="count"></span> buses found for your journey</p>
+
+        <div id="busList"></div>
+    </section>
+
+</body>
+</html>

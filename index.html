@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Bus Ticketing System</title>
+
+    <link rel="stylesheet" href="index.css" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">🚌 <strong>MeroBus</strong></div>
+        
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Find Your Perfect Bus Journey</h1>
+        <p>Book your bus tickets online with ease and comfort</p>
+    </section>
+
+    <section class="search-container">
+        <h2>Search Buses</h2>
+
+        <div class="search-row">
+
+            <div class="field">
+                <label>
+                    <span class="material-icons blue">location_on</span> From
+                </label>
+                <select id="from">
+                    <option value="">Select departure city</option>
+                    <option>Kathmandu</option>
+                    <option>Pokhara</option>
+                    <option>Chitwan</option>
+                    <option>Biratnagar</option>
+                    <option>Hetauda</option>
+                    <option>Butwal</option>
+                    <option>Janakpur</option>
+                    <option>Dharan</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>
+                    <span class="material-icons green">location_on</span> To
+                </label>
+                <select id="to">
+                    <option value="">Select destination city</option>
+                    <option>Kathmandu</option>
+                    <option>Pokhara</option>
+                    <option>Chitwan</option>
+                    <option>Biratnagar</option>
+                    <option>Hetauda</option>
+                    <option>Butwal</option>
+                    <option>Janakpur</option>
+                    <option>Dharan</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>
+                    <span class="material-icons pink">calendar_today</span> Journey Date
+                </label>
+                <input type="date" id="journey-date" />
+            </div>
+
+            <button class="search-btn" onclick="searchBuses()">
+                Search Buses
+            </button>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">
+            <span class="material-icons feature-icon blue">directions_bus</span>
+            <h3>Wide Selection</h3>
+            <p>Choose from hundreds of buses across Nepal</p>
+        </div>
+
+        <div class="feature-box">
+            <span class="material-icons feature-icon green">event_available</span>
+            <h3>Easy Booking</h3>
+            <p>Book your tickets in just a few clicks</p>
+        </div>
+
+        <div class="feature-box">
+            <span class="material-icons feature-icon purple">email</span>
+            <h3>Instant Confirmation</h3>
+            <p>Get your tickets delivered instantly</p>
+        </div>
+    </section>
+
+    <script>
+        const fromSelect = document.getElementById("from");
+        const toSelect = document.getElementById("to");
+        const dateInput = document.getElementById("journey-date");
+
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.min = today;
+
+        const originalToOptions = Array.from(toSelect.options);
+
+        fromSelect.addEventListener("change", function () {
+            const selectedFrom = this.value;
+            toSelect.innerHTML = "";
+
+            originalToOptions.forEach(option => {
+                if (option.value !== selectedFrom) {
+                    toSelect.appendChild(option.cloneNode(true));
+                }
+            });
+
+            toSelect.value = "";
+        });
+
+        function searchBuses() {
+            const from = fromSelect.value.trim();
+            const to = toSelect.value.trim();
+            const date = dateInput.value.trim();
+
+            if (!from || !to || !date) {
+                alert("Please select From, To, and Journey Date!");
+                return;
+            }
+
+            localStorage.setItem("from", from);
+            localStorage.setItem("to", to);
+            localStorage.setItem("date", date);
+
+            const url =
+                `results.html?from=${encodeURIComponent(from)}` +
+                `&to=${encodeURIComponent(to)}` +
+                `&date=${encodeURIComponent(date)}`;
+
+            window.location.href = url;
+        }
+    </script>
+
+</body>
+</html>
