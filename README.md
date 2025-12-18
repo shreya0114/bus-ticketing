@@ -20,14 +20,14 @@ You need a local server environment like **XAMPP**, **WAMP**, or **MAMP** that s
     git clone https://github.com/your-username/your-repo-name.git
     ```
 2.  **Move to HTDOCS**:
-    Move the project folder `Bus Tcketing System` to your server's root directory (e.g., `C:\xampp\htdocs\Bus Ticketing System`).
+    Move the project folder `Bus Tcketing System` to your server's root directory (e.g., `C:\xampp\htdocs\bus_system`).
 
 ### 3. Database Setup
 1.  Open **phpMyAdmin** (`http://localhost/phpmyadmin`).
 2.  Create a new database named `bus_system`.
 3.  **Automatic Setup**:
     -   The project includes a setup script.
-    -   Go to: `http://localhost/bus_system/Admin/setup_db.php`
+    -   Go to: `http://localhost/Bus Ticketing System/Admin/setup_db.php`
     -   This will automatically create all necessary tables (`users`, `buses`, `routes`, `bookings`, `places`) and a default admin account.
 
 ### 4. Configuration
@@ -40,8 +40,8 @@ $dbname = "bus_system";
 ```
 
 ### 5. Running the Project
--   **User Home**: `http://localhost/bus_system/index.php`
--   **Admin Panel**: `http://localhost/bus_system/Admin/login.php`
+-   **User Home**: `http://localhost/Bus Ticketing System/index.php`
+-   **Admin Panel**: `http://localhost/Bus Ticketing System/Admin/login.php`
 
 ### Default Credentials
 -   **Admin Email**: `admin@gmail.com`
