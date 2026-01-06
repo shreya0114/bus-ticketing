@@ -10,12 +10,12 @@ if (empty($from) || empty($to)) {
     exit;
 }
 
-
+// Prepare Date Filter Logic
 $current_date = date('Y-m-d');
 $params = [$from, $to];
 $types = "ss";
 
-$sql = "SELECT r.id, r.departure_time, r.price, r.route_date, b.bus_number, b.bus_name, b.type, b.total_seats 
+$sql = "SELECT r.id, r.departure_time, r.price, r.route_date, r.duration, b.bus_number, b.bus_name, b.type, b.total_seats 
         FROM routes r 
         JOIN places p1 ON r.origin_id = p1.id 
         JOIN places p2 ON r.destination_id = p2.id 
@@ -40,7 +40,7 @@ $result = $stmt->get_result();
 
 $buses = [];
 while ($row = $result->fetch_assoc()) {
-    $row['duration'] = "6 hrs"; // Mock duration
+    $row['duration'] = $row['duration'] ?? "N/A";
     $dep = new DateTime($row['departure_time']);
     $arr = clone $dep;
     $arr->modify('+6 hours');
@@ -130,9 +130,9 @@ while ($row = $result->fetch_assoc()) {
                     </div>
 
                     <div class="center-col">
-                        <div class="duration">
+                        <div class="duration"> 
                             <span class="material-icons">schedule</span><br>
-                            <?php echo $bus['duration']; ?>
+                            <?php echo $bus['duration']; ?>hr
                         </div>
 
                         <div class="price">

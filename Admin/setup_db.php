@@ -104,6 +104,7 @@ $sql = "CREATE TABLE IF NOT EXISTS routes (
     bus_id INT(6) UNSIGNED,
     departure_time TIME,
     price DECIMAL(10, 2),
+    duration VARCHAR(50) NOT NULL;
     FOREIGN KEY (origin_id) REFERENCES places(id),
     FOREIGN KEY (destination_id) REFERENCES places(id),
     FOREIGN KEY (bus_id) REFERENCES buses(id)

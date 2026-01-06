@@ -11,7 +11,7 @@ A modern, dynamic bus booking system with eSewa payment integration.
 
 ### 1. Prerequisites
 You need a local server environment like **XAMPP**, **WAMP**, or **MAMP** that supports:
--   PHP (7.4 or higher)
+-   PHP (7.4 or higher)http://localhost/Bus Ticketing System/Admin/setup_db.php
 -   MySQL (MariaDB)
 
 ### 2. Installation
@@ -27,7 +27,7 @@ You need a local server environment like **XAMPP**, **WAMP**, or **MAMP** that s
 2.  Create a new database named `bus_system`.
 3.  **Automatic Setup**:
     -   The project includes a setup script.
-    -   Go to: `http://localhost/Bus Ticketing System/Admin/setup_db.php`
+    -   Go to: ``
     -   This will automatically create all necessary tables (`users`, `buses`, `routes`, `bookings`, `places`) and a default admin account.
 
 ### 4. Configuration

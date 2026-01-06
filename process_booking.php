@@ -28,7 +28,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             VALUES (?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, ?)";
     
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("iisssdssiss", $user_id, $route_id, $seat_numbers, $booking_date, $journey_date, $total_price, $passenger_name, $passenger_age, $passenger_gender, $passenger_mobile, $boarding_point);
+    $stmt->bind_param("iisssdsisss", $user_id, $route_id, $seat_numbers, $booking_date, $journey_date, $total_price, $passenger_name, $passenger_age, $passenger_gender, $passenger_mobile, $boarding_point);
     
     if ($stmt->execute()) {
         $booking_id = $stmt->insert_id;
@@ -37,8 +37,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         // Test Credentials
         $merchant_code = "EPAYTEST"; 
         $secret = "8gBm/:&EnhH.1/q"; 
-        $success_url = "http://localhost:3000/payment_success.php";
-        $failure_url = "http://localhost:3000/payment_failure.php";
+        $success_url = "http://localhost/Bus Ticketing System/payment_success.php";
+        $failure_url = "http://localhost/Bus Ticketing System/payment_failure.php";
         
         // Transaction Details
         $amount = (int)$total_price;

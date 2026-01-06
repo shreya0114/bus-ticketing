@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
 
 body {
-    background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+    background: linear-gradient(135deg, #eeeeee 0%, #f8fcfd 100%);
     font-family: 'Outfit', sans-serif;
     display: flex;
     justify-content: center;
@@ -92,6 +92,6 @@ h4 {
     background: #4338ca;
 }
 
-.btn-login:active{
+.btn-login:active {
     transform: scale(0.98);
 }

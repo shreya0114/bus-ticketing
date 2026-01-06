@@ -9,6 +9,7 @@ if (!isset($_GET['id'])) {
 
 $id = $_GET['id'];
 
+// Get existing data
 $stmt = $conn->prepare("SELECT * FROM routes WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
@@ -30,8 +31,9 @@ if (isset($_POST['update_route'])) {
     if ($origin == $destination) {
         $error = "Origin and Destination cannot be the same!";
     } else {
-        $stmt = $conn->prepare("UPDATE routes SET origin_id=?, destination_id=?, bus_id=?, departure_time=?, price=?, route_date=? WHERE id=?");
-        $stmt->bind_param("iiisdsi", $origin, $destination, $bus_id, $departure_time, $price, $route_date, $id);
+        $duration = $_POST['duration'];
+        $stmt = $conn->prepare("UPDATE routes SET origin_id=?, destination_id=?, bus_id=?, departure_time=?, price=?, route_date=?, duration=? WHERE id=?");
+        $stmt->bind_param("iiisdssi", $origin, $destination, $bus_id, $departure_time, $price, $route_date, $duration, $id);
         
         if ($stmt->execute()) {
             echo "<script>alert('Route updated!'); window.location.href='manage_routes.php';</script>";
@@ -103,6 +105,10 @@ $buses = $conn->query("SELECT * FROM buses ORDER BY bus_number ASC");
                 <div class="mb-3">
                     <label>Departure Time</label>
                     <input type="time" name="departure_time" class="form-control" required value="<?php echo $route['departure_time']; ?>">
+                </div>
+                <div class="mb-3">
+                    <label>Duration (e.g., 6 Hours)</label>
+                    <input type="text" name="duration" class="form-control" required value="<?php echo $route['duration'] ?? ''; ?>" placeholder="e.g. 5 Hours 30 Mins">
                 </div>
                 <div class="mb-3">
                     <label>Price</label>

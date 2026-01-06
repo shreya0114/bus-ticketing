@@ -2,6 +2,7 @@
 include 'auth.php';
 include 'db.php';
 
+// Handle Add Route
 if (isset($_POST['add_route'])) {
     $origin = $_POST['origin_id'];
     $destination = $_POST['destination_id'];
@@ -13,8 +14,9 @@ if (isset($_POST['add_route'])) {
     if ($origin == $destination) {
         $error = "Origin and Destination cannot be the same!";
     } else {
-        $stmt = $conn->prepare("INSERT INTO routes (origin_id, destination_id, bus_id, departure_time, price, route_date) VALUES (?, ?, ?, ?, ?, ?)");
-        $stmt->bind_param("iiisds", $origin, $destination, $bus_id, $departure_time, $price, $route_date);
+        $duration = $_POST['duration'];
+        $stmt = $conn->prepare("INSERT INTO routes (origin_id, destination_id, bus_id, departure_time, price, route_date, duration) VALUES (?, ?, ?, ?, ?, ?, ?)");
+        $stmt->bind_param("iiisdss", $origin, $destination, $bus_id, $departure_time, $price, $route_date, $duration);
         
         if ($stmt->execute()) {
             $msg = "Route added successfully!";
@@ -41,7 +43,7 @@ $places = $conn->query("SELECT * FROM places ORDER BY place_name ASC");
 $buses = $conn->query("SELECT * FROM buses ORDER BY bus_number ASC");
 
 // Fetch Routes
-$sql = "SELECT r.id, p1.place_name as origin, p2.place_name as destination, b.bus_number, r.departure_time, r.price, r.route_date 
+$sql = "SELECT r.id, p1.place_name as origin, p2.place_name as destination, b.bus_number, r.departure_time, r.price, r.route_date, r.duration 
         FROM routes r 
         JOIN places p1 ON r.origin_id = p1.id 
         JOIN places p2 ON r.destination_id = p2.id 
@@ -127,6 +129,10 @@ $result = $conn->query($sql);
                             <input type="time" name="departure_time" class="form-control" required>
                         </div>
                         <div class="mb-3">
+                            <label>Duration (e.g., 6 Hours)</label>
+                            <input type="text" name="duration" class="form-control" placeholder="e.g. 5 Hours 30 Mins" required>
+                        </div>
+                        <div class="mb-3">
                             <label>Price</label>
                             <input type="number" name="price" class="form-control" step="0.01" required>
                         </div>
@@ -148,6 +154,7 @@ $result = $conn->query($sql);
                                 <th>Route</th>
                                 <th>Bus No.</th>
                                 <th>Time</th>
+                                <th>Duration</th>
                                 <th>Price</th>
                                 <th>Actions</th>
                             </tr>
@@ -159,6 +166,7 @@ $result = $conn->query($sql);
                                 <td><?php echo $row['origin'] . " -> " . $row['destination']; ?></td>
                                 <td><?php echo $row['bus_number']; ?></td>
                                 <td><?php echo date('H:i', strtotime($row['departure_time'])); ?></td>
+                                <td><?php echo $row['duration']; ?></td>
                                 <td><?php echo $row['price']; ?></td>
                                 <td>
                                     <a href="edit_route.php?id=<?php echo $row['id']; ?>" class="btn btn-primary btn-sm">Edit</a>

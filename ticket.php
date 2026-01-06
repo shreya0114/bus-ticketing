@@ -11,14 +11,17 @@ $user_id = $_SESSION['user_id'] ?? 0;
 
 // Fetch Booking Details securely
 // Only allow if user owns the ticket OR admin is logged in (simplified here for user flow)
-$sql = "SELECT bk.*, r.departure_time, b.bus_number, b.bus_name, b.type, p1.place_name as origin, p2.place_name as destination 
+$sql = "SELECT bk.*, r.departure_time, r.duration, b.bus_number, b.bus_name, b.type, p1.place_name as origin, p2.place_name as destination 
         FROM bookings bk 
         JOIN routes r ON bk.route_id = r.id 
         JOIN buses b ON r.bus_id = b.id 
         JOIN places p1 ON r.origin_id = p1.id 
         JOIN places p2 ON r.destination_id = p2.id 
         WHERE bk.id = ?";
-        
+
+// If strictly checking user ownership: AND bk.user_id = ?
+// But for now keeping it simple to allow easy admin viewing too if needed, 
+// though typically we should verify ownership.
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $booking_id);
 $stmt->execute();
@@ -255,6 +258,10 @@ if (!$ticket) {
             <div class="detail-item">
                 <label>Time</label>
                 <span><?php echo date('H:i', strtotime($ticket['departure_time'])); ?></span>
+            </div>
+            <div class="detail-item">
+                <label>Duration</label>
+                <span><?php echo $ticket['duration'] ?? 'N/A'; ?></span>
             </div>
             <div class="detail-item">
                 <label>Bus No</label>
