@@ -36,8 +36,8 @@ while($row = $routes_res->fetch_assoc()) {
         
         <div class="nav-links">
             <a href="index.php">Home</a>
-            <a href="about.html">About</a>
-            <a href="contact.html">Contact</a>
+            <a href="about.php">About</a>
+            <a href="contact.php">Contact</a>
             <?php
             if(isset($_SESSION['user_id'])) {
                 echo '<a href="dashboard.php">Dashboard</a>';

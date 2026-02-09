@@ -24,8 +24,8 @@ include 'db.php';
             <li><a href="manage_places.php"><span class="material-icons">place</span> <span>Manage Places</span></a></li>
             <li><a href="manage_buses.php"><span class="material-icons">directions_bus</span> <span>Manage Buses</span></a></li>
             <li><a href="manage_routes.php"><span class="material-icons">alt_route</span> <span>Manage Routes</span></a></li>
-            <li><a href="add_admin.php"><span class="material-icons">person_add</span> <span>Add Admin</span></a></li>
-            <li style="margin-top: auto; padding-top: 20px;"><a href="logout.php"><span class="material-icons">logout</span> <span>Logout</span></a></li>
+           <li><a href="add_admin.php"><span class="material-icons">person_add</span> <span>Add Admin</span></a></li>
+             <li style="margin-top: auto; padding-top: 20px;"><a href="logout.php"><span class="material-icons">logout</span> <span>Logout</span></a></li>
         </ul>
     </aside>
 
