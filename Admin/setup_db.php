@@ -104,7 +104,7 @@ $sql = "CREATE TABLE IF NOT EXISTS routes (
     bus_id INT(6) UNSIGNED,
     departure_time TIME,
     price DECIMAL(10, 2),
-    duration VARCHAR(50) NOT NULL;
+    duration VARCHAR(50) NOT NULL,
     FOREIGN KEY (origin_id) REFERENCES places(id),
     FOREIGN KEY (destination_id) REFERENCES places(id),
     FOREIGN KEY (bus_id) REFERENCES buses(id)
@@ -134,6 +134,24 @@ if ($conn->query($sql) === TRUE) {
     checkAndAddColumn($conn, 'bookings', 'passenger_gender', 'VARCHAR(20)');
     checkAndAddColumn($conn, 'bookings', 'passenger_mobile', 'VARCHAR(20)');
     checkAndAddColumn($conn, 'bookings', 'boarding_point', 'VARCHAR(100)');
+}
+
+// 7. Refunds Table
+$sql = "CREATE TABLE IF NOT EXISTS refunds (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT(6) UNSIGNED NOT NULL UNIQUE,
+    user_id INT(6) UNSIGNED NOT NULL,
+    reason VARCHAR(255),
+    status VARCHAR(50) DEFAULT 'Pending',
+    requested_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    processed_at TIMESTAMP NULL DEFAULT NULL,
+    processed_by INT(6) UNSIGNED NULL,
+    FOREIGN KEY (booking_id) REFERENCES bookings(id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (processed_by) REFERENCES admins(id)
+)";
+if ($conn->query($sql) === TRUE) {
+    echo "<b>Table 'refunds'</b> checked.<br>";
 }
 
 echo "<br><h3>Status: All Clear!</h3>";

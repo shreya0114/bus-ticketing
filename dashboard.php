@@ -8,12 +8,14 @@ if (!isset($_SESSION['user_id'])) {
 }
 
 $user_id = $_SESSION['user_id'];
-$sql = "SELECT bk.*, r.departure_time, b.bus_number, b.bus_name, p1.place_name as origin, p2.place_name as destination 
+$sql = "SELECT bk.*, r.departure_time, b.bus_number, b.bus_name, p1.place_name as origin, p2.place_name as destination,
+               rf.status AS refund_status
         FROM bookings bk 
         JOIN routes r ON bk.route_id = r.id 
         JOIN buses b ON r.bus_id = b.id 
         JOIN places p1 ON r.origin_id = p1.id 
         JOIN places p2 ON r.destination_id = p2.id 
+        LEFT JOIN refunds rf ON rf.booking_id = bk.id
         WHERE bk.user_id = ? 
         ORDER BY bk.booking_date DESC";
 
@@ -81,12 +83,34 @@ $result = $stmt->get_result();
                       </td>
                       <td>Rs. <?php echo $row['total_price']; ?></td>
                       <td>
-                          <span class="badge bg-<?php echo ($row['status']=='Confirmed') ? 'success' : 'warning'; ?>">
-                              <?php echo $row['status']; ?>
+                          <?php
+                              $status = $row['status'];
+                              $badge = 'secondary';
+                              if ($status === 'Confirmed') $badge = 'success';
+                              elseif ($status === 'Pending' || $status === 'Refund Requested') $badge = 'warning';
+                              elseif ($status === 'Refunded') $badge = 'dark';
+                              elseif ($status === 'Refund Rejected') $badge = 'danger';
+                          ?>
+                          <span class="badge bg-<?php echo $badge; ?>">
+                              <?php echo $status; ?>
                           </span>
+                          <?php if (!empty($row['refund_status'])): ?>
+                              <span class="badge bg-info ms-1"><?php echo htmlspecialchars($row['refund_status']); ?></span>
+                          <?php endif; ?>
                       </td>
                       <td>
-                          <a href="ticket.php?id=<?php echo $row['id']; ?>" class="btn btn-primary btn-sm" target="_blank">View Ticket</a>
+                          <a href="ticket.php?id=<?php echo $row['id']; ?>" class="btn btn-primary btn-sm mb-1" target="_blank">View Ticket</a>
+                          <?php
+                              $today = date('Y-m-d');
+                              $eligible = ($row['status'] === 'Confirmed' && $row['journey_date'] > $today && empty($row['refund_status']));
+                          ?>
+                          <?php if ($eligible): ?>
+                              <form action="refund_request.php" method="POST" class="d-inline" onsubmit="return confirmRefund(this);">
+                                  <input type="hidden" name="booking_id" value="<?php echo $row['id']; ?>">
+                                  <input type="hidden" name="reason" value="">
+                                  <button type="submit" class="btn btn-outline-danger btn-sm">Request Refund</button>
+                              </form>
+                          <?php endif; ?>
                       </td>
                   </tr>
                   <?php endwhile; ?>
@@ -99,6 +123,15 @@ $result = $stmt->get_result();
   <?php endif; ?>
 
 </div>
+
+<script>
+function confirmRefund(form) {
+  const reason = prompt("Reason for refund (optional):", "");
+  if (reason === null) return false;
+  form.reason.value = reason;
+  return confirm("Submit this refund request?");
+}
+</script>
 
 </body>
 </html>

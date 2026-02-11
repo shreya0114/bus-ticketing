@@ -14,7 +14,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $seat_numbers = $_POST['selected_seats'];
     $total_price = $_POST['total_price'];
     $passenger_name = $_POST['passenger_name'];
-    $passenger_age = $_POST['passenger_age'];
+    $passenger_age = (int) $_POST['passenger_age'];   // 👈 cast to int
     $passenger_gender = $_POST['passenger_gender'];
     $passenger_mobile = $_POST['passenger_mobile'];
     $boarding_point = $_POST['boarding_point'];
@@ -24,39 +24,51 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         die("No seats selected.");
     }
 
+    // 🚫 AGE VALIDATION 
+    if ($passenger_age < 16) {
+        echo "<script>
+            alert('Passengers below 16 years are not allowed to book tickets.');
+            window.history.back();
+        </script>";
+        exit();
+    }
+
     $sql = "INSERT INTO bookings (user_id, route_id, seat_numbers, booking_date, journey_date, total_price, status, passenger_name, passenger_age, passenger_gender, passenger_mobile, boarding_point) 
             VALUES (?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, ?)";
     
     $stmt = $conn->prepare($sql);
-    $stmt->bind_param("iisssdsisss", $user_id, $route_id, $seat_numbers, $booking_date, $journey_date, $total_price, $passenger_name, $passenger_age, $passenger_gender, $passenger_mobile, $boarding_point);
+    $stmt->bind_param(
+        "iisssdsisss",
+        $user_id,
+        $route_id,
+        $seat_numbers,
+        $booking_date,
+        $journey_date,
+        $total_price,
+        $passenger_name,
+        $passenger_age,
+        $passenger_gender,
+        $passenger_mobile,
+        $boarding_point
+    );
     
     if ($stmt->execute()) {
         $booking_id = $stmt->insert_id;
         
         // eSewa Configuration
-        // Test Credentials
         $merchant_code = "EPAYTEST"; 
         $secret = "8gBm/:&EnhH.1/q"; 
         $success_url = "http://localhost/Bus Ticketing System/payment_success.php";
         $failure_url = "http://localhost/Bus Ticketing System/payment_failure.php";
         
-        // Transaction Details
         $amount = (int)$total_price;
         $tax_amount = 0;
         $total_amount = $amount + $tax_amount;
-        
-        // Generate Unique Transaction ID
-        // Format: MeroBus-BookingID-Timestamp
-        // This prevents "Duplicate Transaction UUID" error in shared test environment
+
         $transaction_uuid = "MeroBus-" . $booking_id . "-" . time(); 
         
-        // Generate Signature
-        // Message format: total_amount,transaction_uuid,product_code
         $message = "total_amount=$total_amount,transaction_uuid=$transaction_uuid,product_code=$merchant_code";
-        $s = hash_hmac('sha256', $message, $secret, true);
-        $signature = base64_encode($s);
-        
-        // Helper to output form
+        $signature = base64_encode(hash_hmac('sha256', $message, $secret, true));
         ?>
         <!DOCTYPE html>
         <html>
@@ -75,7 +87,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <input type="hidden" name="failure_url" value="<?php echo $failure_url; ?>">
                 <input type="hidden" name="signed_field_names" value="total_amount,transaction_uuid,product_code">
                 <input type="hidden" name="signature" value="<?php echo $signature; ?>">
-                <input type="submit" value="Pay with eSewa" style="display:none;">
+                <input type="submit" style="display:none;">
             </form>
             <script>
                 document.getElementById("esewaForm").submit();

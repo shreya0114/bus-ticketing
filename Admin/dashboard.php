@@ -44,6 +44,7 @@ $total_routes = mysqli_fetch_assoc($routes_res)['total'];
             <li><a href="manage_places.php"><span class="material-icons">place</span> <span>Manage Places</span></a></li>
             <li><a href="manage_buses.php"><span class="material-icons">directions_bus</span> <span>Manage Buses</span></a></li>
             <li><a href="manage_routes.php"><span class="material-icons">alt_route</span> <span>Manage Routes</span></a></li>
+            <li><a href="manage_refunds.php"><span class="material-icons">assignment_return</span> <span>Manage Refunds</span></a></li>
             <li><a href="add_admin.php"><span class="material-icons">person_add</span> <span>Add Admin</span></a></li>
             <li style="margin-top: auto; padding-top: 20px;"><a href="logout.php"><span class="material-icons">logout</span> <span>Logout</span></a></li>
         </ul>
@@ -168,7 +169,17 @@ $total_routes = mysqli_fetch_assoc($routes_res)['total'];
                     
                     if(mysqli_num_rows($recents) > 0) {
                         while($row = mysqli_fetch_assoc($recents)) {
-                            $status_color = ($row['status'] == 'Confirmed') ? '#10b981' : (($row['status'] == 'Pending') ? '#f59e0b' : '#ef4444');
+                            if ($row['status'] == 'Confirmed') {
+                                $status_color = '#10b981';
+                            } elseif ($row['status'] == 'Pending' || $row['status'] == 'Refund Requested') {
+                                $status_color = '#f59e0b';
+                            } elseif ($row['status'] == 'Refunded') {
+                                $status_color = '#64748b';
+                            } elseif ($row['status'] == 'Refund Rejected') {
+                                $status_color = '#ef4444';
+                            } else {
+                                $status_color = '#ef4444';
+                            }
                             echo "<tr style='border-bottom: 1px solid #f1f5f9;'>
                                     <td style='padding: 15px 20px; color: #334155;'>#{$row['id']}</td>
                                     <td style='padding: 15px 20px; color: #334155; font-weight: 500;'>{$row['passenger_name']}</td>

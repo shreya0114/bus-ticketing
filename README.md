@@ -41,7 +41,7 @@ $dbname = "bus_system";
 
 ### 5. Running the Project
 -   **User Home**: `http://localhost/Bus Ticketing System/index.php`
--   **Admin Panel**: `http://localhost/Bus Ticketing System/Admin/login.php`
+-   **Admin Panel**: `http://localhost/Bus Ticketing System/Admin/admin_login.php`
 
 ### Default Credentials
 -   **Admin Email**: `admin@gmail.com`
