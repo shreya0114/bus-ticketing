@@ -90,11 +90,15 @@ $sql = "CREATE TABLE IF NOT EXISTS buses (
     bus_number VARCHAR(50) NOT NULL UNIQUE,
     bus_name VARCHAR(100) NOT NULL,
     total_seats INT(3) NOT NULL,
-    type VARCHAR(50) DEFAULT 'Deluxe'
+    type VARCHAR(50) DEFAULT 'Deluxe',
+    price_multiplier DECIMAL(3,2) DEFAULT 1.0
 )";
 if ($conn->query($sql) === TRUE) {
     echo "<b>Table 'buses'</b> checked.<br>";
+} else {
+    echo "Error creating 'buses' table: " . $conn->error;
 }
+
 
 // 5. Routes Table
 $sql = "CREATE TABLE IF NOT EXISTS routes (
@@ -153,6 +157,21 @@ $sql = "CREATE TABLE IF NOT EXISTS refunds (
 if ($conn->query($sql) === TRUE) {
     echo "<b>Table 'refunds'</b> checked.<br>";
 }
+$sql = "CREATE TABLE IF NOT EXISTS contact_messages (
+    id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    message TEXT NOT NULL,
+    status ENUM('Unread','Read') DEFAULT 'Unread',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)";
+if ($conn->query($sql) === TRUE) {
+    echo "<b>Table 'contact_messages'</b> checked.<br>";
+} else {
+    echo "Error creating table: " . $conn->error;
+}
+
+
 
 echo "<br><h3>Status: All Clear!</h3>";
 $conn->close();

@@ -8,7 +8,6 @@
     <link rel="stylesheet" href="admin_login.css">
 </head>
 <body>
-
 <div class="login-container">
     <div class="brand">
         <span class="material-icons">directions_bus</span> MeroBus<span>Admin</span>

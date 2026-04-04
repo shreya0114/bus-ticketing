@@ -1,5 +1,10 @@
 <?php
-// Handle form submission
+// Database connection
+$conn = new mysqli("localhost", "root", "", "bus_system");
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+
 $success = "";
 $error = "";
 
@@ -9,12 +14,22 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $message = trim($_POST['message'] ?? '');
 
     if ($name && $email && $message) {
-        // Later you can save to DB or send email
-        $success = "Your message has been sent successfully!";
+        $stmt = $conn->prepare(
+            "INSERT INTO contact_messages (name, email, message) VALUES (?, ?, ?)"
+        );
+        $stmt->bind_param("sss", $name, $email, $message);
+
+        if ($stmt->execute()) {
+            $success = "Your message has been sent successfully!";
+        } else {
+            $error = "Failed to send message.";
+        }
+        $stmt->close();
     } else {
-        $error = "Please fill in all fields.";
+        $error = "All fields are required.";
     }
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
