@@ -13,60 +13,39 @@ if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
 
-// CSRF token
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+// Handle delete
+if (isset($_POST['delete_id'])) {
+    $id = (int)$_POST['delete_id'];
+    $stmt = $conn->prepare("DELETE FROM contact_messages WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $stmt->close();
+    header("Location: messages.php");
+    exit();
 }
 
-// Handle POST actions
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
+// Handle toggle status
+if (isset($_POST['toggle_id'])) {
+    $id = (int)$_POST['toggle_id'];
+    $stmt = $conn->prepare("SELECT status FROM contact_messages WHERE id=?");
+    $stmt->bind_param("i", $id);
+    $stmt->execute();
+    $res = $stmt->get_result();
 
-    if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        die("Invalid CSRF token");
+    if ($row = $res->fetch_assoc()) {
+        $newStatus = ($row['status'] === 'Read') ? 'Unread' : 'Read';
+        $up = $conn->prepare("UPDATE contact_messages SET status=? WHERE id=?");
+        $up->bind_param("si", $newStatus, $id);
+        $up->execute();
+        $up->close();
     }
-
-    // Delete message
-    if (isset($_POST['delete_id'])) {
-        $id = (int)$_POST['delete_id'];
-        $stmt = $conn->prepare("DELETE FROM contact_messages WHERE id=?");
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $stmt->close();
-        header("Location: messages.php");
-        exit();
-    }
-
-    // Toggle status
-    if (isset($_POST['toggle_id'])) {
-        $id = (int)$_POST['toggle_id'];
-
-        $stmt = $conn->prepare("SELECT status FROM contact_messages WHERE id=?");
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $res = $stmt->get_result();
-
-        if ($row = $res->fetch_assoc()) {
-            $newStatus = ($row['status'] === 'Read') ? 'Unread' : 'Read';
-            $up = $conn->prepare(
-                "UPDATE contact_messages SET status=? WHERE id=?"
-            );
-            $up->bind_param("si", $newStatus, $id);
-            $up->execute();
-            $up->close();
-        }
-        $stmt->close();
-        header("Location: messages.php");
-        exit();
-    }
+    $stmt->close();
+    header("Location: messages.php");
+    exit();
 }
 
 // Fetch messages
-$result = $conn->query(
-    "SELECT * FROM contact_messages ORDER BY created_at DESC"
-);
-if (!$result) {
-    die("Query Error: " . $conn->error);
-}
+$result = $conn->query("SELECT * FROM contact_messages ORDER BY created_at DESC");
 ?>
 <!DOCTYPE html>
 <html>
@@ -78,6 +57,9 @@ if (!$result) {
         th { background:#007bff; color:white; }
         .read { color:green; font-weight:bold; }
         .unread { color:red; font-weight:bold; }
+        button { background:#007bff; color:white; border:none; padding:4px 8px; cursor:pointer; border-radius:3px; }
+        button:hover { background:#0056b3; }
+        form { display:inline; }
     </style>
 </head>
 <body>
@@ -106,17 +88,12 @@ if (!$result) {
     </td>
     <td><?= $row['created_at'] ?></td>
     <td>
-        <form method="POST" style="display:inline;">
-            <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
+        <form method="POST">
             <input type="hidden" name="toggle_id" value="<?= $row['id'] ?>">
-            <button type="submit">
-                <?= $row['status'] === 'Read' ? 'Unread' : 'Read' ?>
-            </button>
+            <button type="submit"><?= $row['status'] === 'Read' ? 'Unread' : 'Read' ?></button>
         </form>
 
-        <form method="POST" style="display:inline;"
-              onsubmit="return confirm('Delete this message?');">
-            <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
+        <form method="POST" onsubmit="return confirm('Delete this message?');">
             <input type="hidden" name="delete_id" value="<?= $row['id'] ?>">
             <button type="submit">Delete</button>
         </form>
