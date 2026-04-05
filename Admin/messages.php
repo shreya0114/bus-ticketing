@@ -1,11 +1,9 @@
 <?php
-session_start();
+// session_start();
 
 // Admin auth check
-if (!isset($_SESSION['admin_email'])) {
-    header("Location: admin_login.php");
-    exit();
-}
+include 'auth.php';
+include 'db.php';
 
 // Database connection
 $conn = new mysqli("localhost", "root", "", "bus_system");
